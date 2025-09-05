@@ -47,11 +47,12 @@ echo
 log "Setting up AbuseIPDB MCP..."
 if [ ! -d "mcp-abuseipdb" ]; then
     git clone https://github.com/n3r0-b1n4ry/mcp-abuseipdb
+    cd mcp-abuseipdb
+    uv init
+    uv venv
+    uv pip install -r requirements.txt
+    cd ..
 fi
-cd mcp-abuseipdb
-uv sync
-uv pip install -r requirements.txt
-cd ..
 
 sed -e "s/{SPLUNK_ADDRESS}/$splunk_address/g" \
     -e "s/{SPLUNK_PASSWORD}/$splunk_password/g" \
@@ -62,7 +63,5 @@ sed -e "s/{SPLUNK_ADDRESS}/$splunk_address/g" \
     -e "s|{PWD}|`pwd`|g" \
     claude-desktop.template > claude_desktop_config.json
 
-log "claude_desktop_config.json created. Add this to your Claude Desktop config, located at:"
-echo "\t\t MacOS: ~/Library/Application\ Support/Claude/claude_desktop_config.json"
-echo "\t\t Windows: %APPDATA%\Claude\claude_desktop_config.json"
+log "claude_desktop_config.json created. Add this to your Claude Desktop config, located in '~/Library/Application\ Support/Claude/' (MacOS) or '%APPDATA%\Claude\' (Windows)"
 echo
