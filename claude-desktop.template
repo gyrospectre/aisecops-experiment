@@ -1,0 +1,51 @@
+{
+  "mcpServers": {
+    "splunk": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "{PWD}/splunk-mcp",
+        "python",
+        "splunk_mcp.py",
+        "stdio"
+      ],
+      "env": {
+        "VERIFY_SSL": "false",
+        "SPLUNK_HOST": "{SPLUNK_ADDRESS}",
+        "SPLUNK_USERNAME": "admin",
+        "SPLUNK_PASSWORD": "{SPLUNK_PASSWORD}"
+      }
+    },
+    "atlassian": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e", "JIRA_URL",
+        "-e", "JIRA_USERNAME",
+        "-e", "JIRA_API_TOKEN",
+        "ghcr.io/sooperset/mcp-atlassian:latest"
+      ],
+      "env": {
+        "JIRA_URL": "https://{JIRA_URL}",
+        "JIRA_USERNAME": "{JIRA_USERNAME}",
+        "JIRA_API_TOKEN": "{JIRA_API_TOKEN}"
+      }
+    },
+    "abuseipdb": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "{PWD}/mcp-abuseipdb",
+        "python",
+        "src/server.py"
+      ],
+      "env": {
+        "ABUSEIPDB_API_KEY": "{ABUSEIPDB_API_KEY}"
+      }
+    }
+  }
+}
