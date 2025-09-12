@@ -1,4 +1,4 @@
 # An Experiment in AI for Security Operations
 
 
-Accompanies a 3 part blog post I'm going to publish in the next little while. I'll pop the link here once it's available.
+Accompanies my 3 part blog post on Medium of the same name. Specifically, [Part 2 — the build](https://v22bis.medium.com/an-experiment-in-ai-for-security-operations-part-2-the-build-f19a86821487).
